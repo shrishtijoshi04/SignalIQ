@@ -1,13 +1,21 @@
-# SignalIQ
+# SignalIQ | Product Intelligence Workspace
 
-Turn customer feedback into actionable product decisions.
+[Launch the V2 demo](https://shrishtijoshi04.github.io/SignalIQ/) · [Product strategy and PRD](docs/PRODUCT.md) · [Architecture and QA](docs/ARCHITECTURE.md)
 
-## Run
-Open `index.html` in a modern browser. Import feedback CSV or load synthetic examples. Review topic and sentiment classifications, edit RICE inputs and export opportunities.
+SignalIQ converts customer feedback into evidence-backed product priorities. Built as an independent product management portfolio project.
 
-## Scope
-Local-first MVP using transparent keyword heuristics, not a trained AI model. No API keys or server required. LLM and RAG are future enhancements.
+## V2 capabilities
+- Responsive SaaS workspace with sidebar navigation
+- Interactive sentiment and pain-point charts linked to feedback evidence
+- Segment-scoped analytics, editable RICE ranking and suggested Now/Next/Later roadmap
+- Executive insights derived from current data
+- CSV import (feedback required, segment optional), search, filters and ranked backlog export
 
-[Product strategy and PRD](docs/PRODUCT.md) · [Architecture and QA](docs/ARCHITECTURE.md)
+## Run locally
+Open index.html in a modern browser. No dependencies or API key required. The demo contains 60 synthetic signals generated from 15 example phrases across three segments. Segment changes reset scoring assumptions.
 
-Independent portfolio project using synthetic data.
+## Testing
+Run `node tests/engine.test.js` with Node.js. Ten assertions passed using the published engine and test source in a JavaScript execution harness. Application JavaScript syntax checked. Browser interaction and V2 hosted deployment remain to be verified.
+
+## Limitations
+Rule-based classification and deterministic insights, not LLM or RAG. Roadmap is a ranking suggestion, not a commitment. No real customer validation, backend or persistence.
