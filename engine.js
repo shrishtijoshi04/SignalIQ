@@ -1,0 +1,8 @@
+'use strict';
+const rules=[['Reporting',/export|report|csv/i],['Authentication',/login|password|sign.in/i],['Integrations',/integration|salesforce|hubspot/i],['Search',/search/i],['Onboarding',/onboard|tutorial/i],['Dashboard',/dashboard/i]];
+function classify(r){return {...r,topic:(rules.find(x=>x[1].test(r.feedback))||['Other'])[0],sentiment:/slow|fail|broken|confus|missing|inaccurate|bad|frustrat/i.test(r.feedback)?'Negative':/love|great|excellent|helpful/i.test(r.feedback)?'Positive':'Neutral'};}
+function parseCSV(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++;}else q=!q;}else if(!q&&c===','){row.push(v);v='';}else if(!q&&(c==='\n'||c==='\r')){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v='';}else v+=c;}if(q)throw Error('Unclosed CSV quote');if(v||row.length){row.push(v);rows.push(row);}let h=(rows.shift()||[]).map(x=>x.replace(/^\uFEFF/,'').trim().toLowerCase()),idx=h.indexOf('feedback'),seg=h.indexOf('segment');if(idx<0)throw Error('CSV needs a feedback column');return rows.map(r=>({feedback:(r[idx]||'').trim(),segment:(r[seg]||'').trim()||'Unspecified'})).filter(r=>r.feedback);}
+const score=o=>o.reach*o.impact*o.confidence/o.effort;
+function aggregate(data){let m=new Map();for(const d of data){if(!m.has(d.topic))m.set(d.topic,{topic:d.topic,n:0,negative:0,reach:0,impact:2,confidence:.8,effort:1});let o=m.get(d.topic);o.n++;o.reach++;if(d.sentiment==='Negative')o.negative++;}return [...m.values()];}
+function roadmap(opps){return [...opps].sort((a,b)=>score(b)-score(a)).map((o,i)=>({...o,horizon:i<2?'Now':i<4?'Next':'Later'}));}
+if(typeof module!=='undefined')module.exports={classify,parseCSV,score,aggregate,roadmap};
