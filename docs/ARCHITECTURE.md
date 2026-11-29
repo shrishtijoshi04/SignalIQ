@@ -32,3 +32,6 @@ Rules are deterministic and cheap but miss nuance, negation and multiple topics.
 Open index.html locally or enable GitHub Pages from main / root in repository Settings. Hosted deployment not yet verified.
 ## Security and production gaps
 No authentication, persistence, tenant isolation, audit logging or automated test suite. Do not use sensitive real customer data in a public demo. Before production add schema validation, privacy review, automated tests, monitoring and secure server-side integrations.
+
+## V2 architecture and test results
+engine.js isolates classification, CSV parsing, aggregation, scoring and roadmap assignment. app.js renders DOM and handles events. Optional segment column defaults to Unspecified. Demo expands 15 phrases into 60 synthetic signals. Ten assertions passed against published engine and test source in a JS harness; app.js syntax passed. Browser end-to-end tests pending. Run node tests/engine.test.js locally. V2 manual checks: segment scope, chart drilldown, combined filters, score edits update roadmap, export and mobile layout. V1 sample expectations above apply only to V1 or sample.csv.
