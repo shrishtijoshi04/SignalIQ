@@ -4,6 +4,12 @@
 
 SignalIQ is an independent, local-first product management prototype that turns customer feedback into evidence-backed product decisions.
 
+## Product preview
+
+[![SignalIQ dashboard](signaliq-dashboard.png)](https://shrishtijoshi04.github.io/SignalIQ/)
+
+*Application dashboard with synthetic demonstration data. Click the screenshot to launch the live workspace.*
+
 ## V3
 - Responsive workspace with interactive sentiment and pain-point charts.
 - Monthly negative-feedback trends and segment comparisons.
