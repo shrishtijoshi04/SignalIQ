@@ -1,21 +1,23 @@
-# SignalIQ | Product Intelligence Workspace
+# SignalIQ — Customer Intelligence & Product Strategy
 
-[Launch the V2 demo](https://shrishtijoshi04.github.io/SignalIQ/) · [Product strategy and PRD](docs/PRODUCT.md) · [Architecture and QA](docs/ARCHITECTURE.md)
+[Live workspace](https://shrishtijoshi04.github.io/SignalIQ/) | [Product case study](docs/CASE_STUDY.md) | [PRD and strategy](docs/PRODUCT.md) | [Architecture](docs/ARCHITECTURE.md)
 
-SignalIQ converts customer feedback into evidence-backed product priorities. Built as an independent product management portfolio project.
+SignalIQ is an independent, local-first product management prototype that turns customer feedback into evidence-backed product decisions.
 
-## V2 capabilities
-- Responsive SaaS workspace with sidebar navigation
-- Interactive sentiment and pain-point charts linked to feedback evidence
-- Segment-scoped analytics, editable RICE ranking and suggested Now/Next/Later roadmap
-- Executive insights derived from current data
-- CSV import (feedback required, segment optional), search, filters and ranked backlog export
+## V3
+- Responsive workspace with interactive sentiment and pain-point charts.
+- Monthly negative-feedback trends and segment comparisons.
+- 36 distinct synthetic records spanning three months, three customer segments and three channels.
+- Deterministic recommendations with supporting feedback excerpts.
+- Editable RICE estimates retained per segment during the session.
+- Editable Now/Next/Later roadmap with global topic overrides.
+- CSV backlog export and downloadable plain-text executive brief.
 
-## Run locally
-Open index.html in a modern browser. No dependencies or API key required. The demo contains 60 synthetic signals generated from 15 example phrases across three segments. Segment changes reset scoring assumptions.
+## Run
+Open index.html in a modern browser. No dependencies, API key or server required. Import CSV with feedback required; segment, date (YYYY-MM-DD) and channel optional. Undated rows are grouped separately. Reset demo or importing a new dataset clears session edits.
 
-## Testing
-Run `node tests/engine.test.js` with Node.js. Ten assertions passed using the published engine and test source in a JavaScript execution harness. Application JavaScript syntax checked. Browser interaction and V2 hosted deployment remain to be verified.
+## Tests
+Run `node tests/engine.test.js`. 21 assertions passed in a JavaScript execution harness using the published engine and test source; app syntax passed. V3 browser and hosted deployment verification pending.
 
 ## Limitations
-Rule-based classification and deterministic insights, not LLM or RAG. Roadmap is a ranking suggestion, not a commitment. No real customer validation, backend or persistence.
+No LLM, semantic clustering, backend, persistence or customer validation. Rule-based recommendations are hypotheses, not automated decisions. Synthetic data is not evidence of market traction. RICE reach defaults to mentions, not distinct customers.
