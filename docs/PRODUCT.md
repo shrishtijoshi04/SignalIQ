@@ -23,9 +23,18 @@ Proposed pilot targets, not achieved results: first ranked backlog within 5 minu
 ## Commercial strategy
 Recruit five design partners via PM communities and founder outreach. Offer free local prototype; test willingness to pay for integrations, shared workspaces and evidence audit trails. Hypothetical pricing: $49/team/month starter, $149/team/month integrations tier. Validate before launch.
 ## Roadmap
-V1: local feedback and RICE. V1.1: multi-label classification, deduplication, accessibility and evaluation. V3: opt-in LLM structured output, retrieval with citations, redaction and human review. V4: CRM connectors, RBAC, tenant isolation, billing. Gate each phase on pilot evidence and security review.
+V1: local feedback and RICE. V1.1: multi-label classification, deduplication, accessibility and evaluation. V4: opt-in LLM structured output, retrieval with citations, redaction and human review. V5: CRM connectors, RBAC, tenant isolation, billing. Gate each phase on pilot evidence and security review.
 ## Risks
 Keyword bias, repeated mentions mistaken for unique reach, subjective scoring, sensitive feedback and weak adoption. Mitigate with human review, explicit reach assumptions, local processing and pilot research.
 
 ## V2 workspace release
 Requirements: segment filter scopes all metrics and backlog; chart clicks filter evidence; editable RICE updates roadmap and executive insights; search combines with topic and sentiment; export includes horizon. Now = top two, Next = next two, Later = remainder. Segment changes reset estimates. V2 is a local-first usability upgrade; semantic AI is deferred.
+
+## V3 release requirements
+- Optional date and channel CSV fields; undated feedback remains visible.
+- Monthly and segment negative/total counts reconcile to scoped evidence.
+- Recommendations include negative feedback excerpts and suggested discovery actions.
+- Roadmap selectors override rank-based horizons; reset restores ranking.
+- RICE estimates survive segment switches within the session.
+- Executive brief includes scoped counts, recommendations, evidence and roadmap.
+- 36 distinct synthetic records replace repeated V2 examples.
